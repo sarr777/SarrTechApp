@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ServiceRea extends Model
+{
+    use HasFactory;
+
+    protected $table = 'servicereas';
+
+    /* Les attributs qui sont assignables en masse */
+    protected $fillable = [
+        'nom',
+        'description',
+        'photo1',
+        'photo2',
+        'type',
+        'date',
+        'technologie',
+        'niveau',
+        'etat',
+    ];
+
+    /* Les attributs qui doivent être convertis en types natifs */
+    protected $casts = [ 'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'date' => 'date',
+        'etat' => 'string',
+    ];
+
+    //belongsTo (Many to One)
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}

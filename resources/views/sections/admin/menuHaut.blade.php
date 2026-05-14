@@ -1,0 +1,74 @@
+<div id="header" class="header navbar-default">
+    <!-- begin navbar-header -->
+    <div class="navbar-header">
+        <a href="{{ route('vitrine') }}" class="navbar-brand"><span class="navbar-logo"></span> <b>Page</b> Accuiel</a>
+        <button type="button" class="navbar-toggle" data-click="sidebar-toggled">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+    </div>
+    <!-- begin header-nav -->
+    <ul class="navbar-nav navbar-right">
+        <li class="navbar-form">
+            <form action="" method="POST" name="search">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Rechercher..." />
+                    <button type="submit" class="btn btn-search"><i class="fa fa-search"></i></button>
+                </div>
+            </form>
+        </li>
+        <li class="dropdown">
+            <a href="#" data-toggle="dropdown" class="dropdown-toggle f-s-14">
+                <i class="fa fa-bell"></i>
+                <span class="label">5</span>
+            </a>
+            <div class="dropdown-menu media-list dropdown-menu-right">
+                <div class="dropdown-header">NOTIFICATIONS (5)</div>
+                <a href="javascript:;" class="dropdown-item media">
+                    <div class="media-left">
+                        <i class="fa fa-bug media-object bg-silver-darker"></i>
+                    </div>
+                    <div class="media-body">
+                        <h6 class="media-heading">Server Error Reports <i class="fa fa-exclamation-circle text-danger"></i></h6>
+                        <div class="text-muted f-s-10">3 minutes ago</div>
+                    </div>
+                </a>
+                <a href="javascript:;" class="dropdown-item media">
+                    <div class="media-left">
+                        <i class="fa fa-envelope media-object bg-silver-darker"></i>
+                        <i class="fab fa-google text-warning media-object-icon f-s-14"></i>
+                    </div>
+                    <div class="media-body">
+                        <h6 class="media-heading"> New Email From John</h6>
+                        <div class="text-muted f-s-10">2 hour ago</div>
+                    </div>
+                </a>
+                <div class="dropdown-footer text-center">
+                    <a href="javascript:;">View more</a>
+                </div>
+            </div>
+        </li>
+        <li class="dropdown navbar-user">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <img src="{{ asset('images/mon-tof.jpg')}}" alt="" />
+                <span class="d-none d-md-inline">Talla Sarr</span> <b class="caret"></b>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right">
+                <a href="javascript:;" class="dropdown-item">Edit Profile</a>
+                <div class="dropdown-divider"></div>
+                <!-- Déconnexion -->
+                <form class="" method="POST" action="{{ route('logout') }}">
+                    @csrf
+
+                    <a class="ml-3 text-black-500" href="{{ route('logout')}}" onclick="event.preventDefault();
+                    this.closest('form').submit();">
+                        <i class="fa fa-sign-out-alt"></i>
+                        <span>Déconnexion</span>
+                    </a>
+                </form>
+                {{-- <a href="javascript:;" class="dropdown-item">Log Out</a> --}}
+            </div>
+        </li>
+    </ul>
+</div>

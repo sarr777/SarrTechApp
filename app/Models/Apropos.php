@@ -16,18 +16,27 @@ class Apropos extends Model
         'description1',
         'description2',
         'etat',
+        'user_id',
     ];
 
     /* Les attributs qui doivent être convertis en types natifs */
     protected $casts = [ 'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'etat' => 'string',
+        'user_id' => 'integer',
+        'created_by' => 'integer',
+        'updated_by' => 'integer',
+
     ];
 
-    //belongsTo (Many to One)
-    public function user()
+    public function creator()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updater()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 
 }

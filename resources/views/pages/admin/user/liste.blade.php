@@ -137,15 +137,14 @@
                                     <!-- Créer le -->
                                     <td class="text-center">
                                         <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($user->created_at) }}</span>
+                                        par {{ $user->creator->email ?? 'Inconnu' }}
                                     </td>
 
                                     <!-- Modifier le -->
                                     <td class="text-center">
-                                        @if ($user->updated_at)
-                                            <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($user->updated_at) }}</span>
-                                        @else
-                                            <span class='text-danger f-w-700'>Jamais modifier</span>
-                                        @endif
+                                        <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($user->updated_at) }}<br>
+                                            par {{ $user->updater->email ?? 'Aucune modification' }}
+                                        </span>
                                     </td>
 
                                     <!-- Actions -->

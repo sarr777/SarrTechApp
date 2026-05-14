@@ -1,72 +1,37 @@
 <section class="equipe">
     <!-- titre section -->
     <div class="titre-section">
-    <h2>Notre equipe</h2>
-    <span id="span1"><span id="span2"></span></span>
-    <p>Une équipe créative et engagée, dédiée à la réussite de vos projets numériques.</p>
+        <h2>Notre equipe</h2>
+        <span id="span1"><span id="span2"></span></span>
+        <p>Une équipe créative et engagée, dédiée à la réussite de vos projets numériques.</p>
     </div>
 
+    @if ($equipes->count() > 0)
     <div class="equipe-grid">
+        @foreach ($equipes as $equipe)
+        <div class="equipe-card">
+            @if ($photo = $equipe->photo1 ?? $equipe->photo2)
+                <img width="70px" height="70px" src="{{ asset($photo) }}" alt="{{ $equipe->nom }}">
+            @else
+                <span class="badge badge-secondary badge-pill">
+                    <i class="fa fa-image"></i>Aucune photo
+                </span>
+            @endif
 
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team1.jpg') }}" alt="Talla Sarr">
-        <div class="equipe-info">
-        <h3>Talla Sarr</h3>
-        <p>Chief Executive Officer</p>
+            <div class="equipe-info">
+                <h3>{{ $equipe->nom }}</h3>
+                <p>{{ $equipe->poste }}</p>
+            </div>
         </div>
+        @endforeach
     </div>
+    @else
+        <div class="row">
+            <div class="col-lg-12 text-center btn btn-danger" >
+                <p>Il n y a aucune equipe present</p>
+            </div>
+        </div>
+    @endif
 
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team2.jpeg') }}" alt="Mame Djara Thiam">
-        <div class="equipe-info">
-        <h3>Mame Djara Thiam</h3>
-        <p>Développeur</p>
-        </div>
-    </div>
-
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team3.jpeg') }}" alt="Ass Gaye">
-        <div class="equipe-info">
-        <h3>Ass Gaye</h3>
-        <p>Graphiste & Développeur</p>
-        </div>
-    </div>
-
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team4.jpeg') }}" alt="Maguette Ndiaye">
-        <div class="equipe-info">
-        <h3>Maguette Ndiaye</h3>
-        <p>Développeur & Gestionnaire </p>
-        </div>
-    </div>
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team5.jpeg') }}" alt="Fatou Diop">
-        <div class="equipe-info">
-        <h3>Fatou Diop</h3>
-        <p>Développeur & Gestionnaire </p>
-        </div>
-    </div>
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team6.jpeg') }}" alt="Cheikh Tidiane Ngom">
-        <div class="equipe-info">
-        <h3>Cheikh Tidiane Ngom</h3>
-        <p>Développeur & Gestionnaire </p>
-        </div>
-    </div>
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team7.jpeg') }}" alt="Ngone Faye">
-        <div class="equipe-info">
-        <h3>Ngone Faye</h3>
-        <p>Développeur & Gestionnaire </p>
-        </div>
-    </div>
-    <div class="equipe-card">
-        <img src="{{ asset('templates/templateVitrine/public/images/team8.jpeg') }}" alt="Mouhamed Tall">
-        <div class="equipe-info">
-        <h3>Mouhamed Tall</h3>
-        <p>Designer & Développeur</p>
-        </div>
-    </div>
-    </div>
     <span id="tmoignages"></span>
 </section>

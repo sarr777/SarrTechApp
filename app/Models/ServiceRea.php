@@ -32,8 +32,13 @@ class ServiceRea extends Model
     ];
 
     //belongsTo (Many to One)
-    public function user()
+    public function creator()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updater()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

@@ -21,6 +21,8 @@ return new class extends Migration
             $table->enum('etat', ['Actif', 'Inactif'])->default('Actif');
             $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
             $table->timestamps();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
         });
     }
 

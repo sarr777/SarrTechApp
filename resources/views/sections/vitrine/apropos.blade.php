@@ -7,29 +7,34 @@
     <p>Développeur web passionné, je transforme vos idées en solutions digitales efficaces.</p>
     </div>
 
+    @if ($apropos->count() > 0)
     <div class="content-apropos">
-    <!-- Text apropos -->
-    <div class="text-apropos">
-        <p>
-        Je suis développeur web, passionné par la création de sites web modernes,
-        performants et adaptés aux besoins des utilisateurs.
-        J’aime concevoir des interfaces simples, élégantes et efficaces,
-        tout en respectant les bonnes pratiques du web.
-        </p>
+        @foreach ($apropos as $apropo)
+        <!-- Text apropos -->
+        <div class="text-apropos">
+            <p>{{ $apropo->description1 }}</p>
+            <p>{{ $apropo->description2 }}</p>
+        </div>
 
-        <p>
-        Mon objectif est de développer des sites web professionnels,
-        rapides et responsives, qui offrent une excellente expérience utilisateur
-        et apportent une réelle valeur aux projets.
-        Curieux et motivé, je continue d’apprendre et d’améliorer mes compétences
-        afin de proposer des solutions digitales toujours plus fiables et innovantes.
-        </p>
+        <!-- Image apropos -->
+        <div class="image-apropos">
+            @if ($photo = $apropo->photo1 ?? $apropo->photo2)
+                <img src="{{ asset($photo) }}" alt="{{ $apropo->nom }}">
+            @else
+                <span class="badge badge-secondary badge-pill">
+                    <i class="fa fa-image"></i>Aucune photo
+                </span>
+            @endif
+        </div>
+        @endforeach
     </div>
+    @else
+        <div class="row">
+            <div class="col-lg-12 text-center btn btn-danger" >
+                <p>Il n y a aucune apropos present</p>
+            </div>
+        </div>
+    @endif
 
-    <!-- Image apropos -->
-    <div class="image-apropos">
-        <img src="{{ asset('templates/templateVitrine/public/images/image-apropos.jpg') }}" alt="image apropos">
-    </div>
-    </div>
     <span id="services"></span>
 </section>

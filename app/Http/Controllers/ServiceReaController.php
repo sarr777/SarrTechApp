@@ -6,17 +6,18 @@ use App\Http\Requests\StoreServiceReaRequest;
 use App\Http\Requests\UpdateServiceReaRequest;
 use App\Models\ServiceRea;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ServiceReaController extends Controller
 {
     // Affiche la liste des ServiceRea
     public function index()
     {
-        $serviceReas = ServiceRea::with('user')->get();
+        $serviceReas = ServiceRea::with(['creator', 'updater'])->get();
         return view("pages.admin.serviceRea.liste", compact('serviceReas'));
     }
 
-    // Enrégistrer une nouvelle Apropos dans la base de donnée .
+    // Enrégistrer une nouvelle realisation ou service dans la base de donnée .
     public function store(StoreServiceReaRequest $request)
     {
         $data = $request->validated();
@@ -37,11 +38,14 @@ class ServiceReaController extends Controller
             $data['photo2'] = 'images/'.$name;
         }
 
+        // Utilisateur qui crée
+        $data['created_by'] = Auth::id();
+
         ServiceRea::create($data);
         return redirect()->route('serviceReas.liste')->with('success', 'Service ou Realisation ajouter avec succés');
     }
 
-    // Modifier une Apropos dans la base de données
+    // Modifier une realisation ou service dans la base de données
     public function update(UpdateServiceReaRequest $request, ServiceRea $serviceRea)
     {
         $data = $request->validated();
@@ -61,6 +65,9 @@ class ServiceReaController extends Controller
             $file->move(public_path('images'), $name);
             $data['photo2'] = 'images/'.$name;
         }
+
+        // Utilisateur qui modifiée
+        $data['updated_by'] = Auth::id();
 
         $serviceRea->update($data);
         return redirect()->route('serviceReas.liste')->with('success', 'Service ou Realisation mise à jour avec succés');

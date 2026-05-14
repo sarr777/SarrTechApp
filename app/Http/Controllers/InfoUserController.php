@@ -27,20 +27,17 @@ class InfoUserController extends Controller
         ->orderBy('created_at', 'desc')->get();
 
         //Recupérer les services actives
-        $services = ServiceRea::with('user')
-        ->where('etat', 'Actif')
+        $services = ServiceRea::where('etat', 'Actif')
         ->where('type', 'Service')
         ->orderBy('created_at', 'desc')->get();
 
         //Recupérer les realisations actives
-        $realisations = ServiceRea::with('user')
-        ->where('etat', 'Actif')
+        $realisations = ServiceRea::where('etat', 'Actif')
         ->where('type', 'Realisation')
         ->orderBy('created_at', 'desc')->get();
 
         //Recupérer les apropos
-        $apropos = Apropos::with('user')
-        ->where('etat', 'Actif')->get();
+        $apropos = Apropos::where('etat', 'Actif')->get();
 
 
         return view('welcome', compact(

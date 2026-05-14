@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreAproposRequest;
 use App\Http\Requests\UpdateAproposRequest;
 use App\Models\Apropos;
+use Illuminate\Support\Facades\Auth;
 
 class AproposController extends Controller
 {
     // Affiche la liste des Apropos
     public function index()
     {
-        $apropos = Apropos::with('user')->get();
+        $apropos = Apropos::with(['creator', 'updater'])->get();
         return view("pages.admin.apropos.liste", compact('apropos'));
     }
 
@@ -35,6 +36,9 @@ class AproposController extends Controller
             $file->move(public_path('images'), $name);
             $data['photo2'] = 'images/'.$name;
         }
+
+        // Utilisateur qui crée
+        $data['created_by'] = Auth::id();
 
         Apropos::create($data);
         return redirect()->route('apropos.liste')->with('success', 'Apropos ajouter avec succés');
@@ -60,6 +64,9 @@ class AproposController extends Controller
             $file->move(public_path('images'), $name);
             $data['photo2'] = 'images/'.$name;
         }
+
+        // Utilisateur qui modifiée
+        $data['updated_by'] = Auth::id();
 
         $apropos->update($data);
         return redirect()->route('apropos.liste')->with('success', 'Apropos mise à jour avec succés');

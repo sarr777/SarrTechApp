@@ -95,25 +95,21 @@
                                         <span class="badge badge-{{ $apropo->etat == 'Actif' ? 'success' : 'danger' }} badge-pill">
                                             <i class="fa fa-{{ $apropo->etat == 'Actif' ? 'check-circle' : 'times-circle' }}"></i>
                                             {{ $apropo->etat }}
-                                        </span>  
+                                        </span>
                                     </td>
 
                                     <!-- Créer le -->
                                     <td class="text-center">
                                         <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($apropo->created_at) }}<br>
-                                            par {{ $apropo->user->email ?? ''}}
+                                            par {{ $apropo->creator->email ?? 'Inconnu'}}
                                         </span>
                                     </td>
 
                                     <!-- Modifier le -->
                                     <td class="text-center">
-                                        @if ($apropo->updated_at)
-                                            <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($apropo->updated_at) }}<br>
-                                                par {{ $apropo->user->email ?? ''}}
-                                            </span>
-                                        @else
-                                            <span class='text-danger f-w-700'>Jamais modifier</span>
-                                        @endif
+                                        <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($apropo->updated_at) }}<br>
+                                            par {{ $apropo->updater->email ?? 'Aucune modification' }}
+                                        </span>
                                     </td>
 
                                     <!-- Actions -->

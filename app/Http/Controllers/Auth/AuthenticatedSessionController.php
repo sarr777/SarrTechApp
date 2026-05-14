@@ -28,7 +28,17 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // Vérification du rôle
+        if (Auth::user()->role == 'Admin') {
+
+            return redirect()->intended(route('dashboard', absolute: false));
+
+        } else {
+
+            Auth::logout();
+
+            return back()->with('error', 'Accès refusé. Vous n\'êtes pas administrateur.');
+        }
     }
 
     /**

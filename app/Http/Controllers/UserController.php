@@ -6,6 +6,7 @@ use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -13,7 +14,7 @@ class UserController extends Controller
     public function index()
     {
         // Recupérer toutes les utlilisateur
-        $users = User::get();
+        $users = User::with(['creator', 'updater'])->get();
         return view("pages.admin.user.liste", compact('users'));
     }
 
@@ -37,6 +38,9 @@ class UserController extends Controller
             $file->move(public_path('images'), $name);
             $data['photo2'] = 'images/'.$name;
         }
+
+        // Utilisateur qui crée
+        $data['created_by'] = Auth::id();
 
         User::create($data);
         return redirect()->route('users.liste')->with('success', 'Utilisateur ajouter avec succés');
@@ -62,6 +66,9 @@ class UserController extends Controller
             $file->move(public_path('images'), $name);
             $data['photo2'] = 'images/'.$name;
         }
+
+        // Utilisateur qui modifiée
+        $data['updated_by'] = Auth::id();
 
         $user->update($data);
         return redirect()->route('users.liste')->with('success', 'Utilisateur mise à jour avec succés');

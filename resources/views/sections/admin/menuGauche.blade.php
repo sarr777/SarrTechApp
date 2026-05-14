@@ -5,11 +5,17 @@
                 <a href="javascript:;" data-toggle="nav-profile">
                     <div class="cover with-shadow"></div>
                     <div class="image">
-                        <img src="templates/templateAdmin/assets/img/user/user-13.jpg" alt="" />
+                        <img src="{{ asset(Auth::user()->photo1 ?? Auth::user()->photo2 ?? 'templates/templateAdmin/assets/img/user/user-13.jpg') }}" alt="Photo utilisateur" />
                     </div>
+
                     <div class="info">
-                        <b class="caret pull-right"></b>Sarr pro
-                        <small> Développeur Front end</small>
+                        <b class="caret pull-right"></b>
+
+                        {{ Auth::user()->nom }}
+
+                        <small>
+                            {{ Auth::user()->poste ?? 'Développeur Front end' }}
+                        </small>
                     </div>
                 </a>
             </li>

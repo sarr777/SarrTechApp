@@ -1,7 +1,7 @@
 <header>
 
     <div class="logo">
-    <a href="#accueil">SARR TECH</a>
+    <a href="#accueil">{{ $superUser->description}}</a>
     </div>
     <!-- boutton menu hamburger -->
     <input type="checkbox" id="check">

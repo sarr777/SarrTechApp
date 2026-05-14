@@ -145,19 +145,15 @@
                                     <!-- Créer le -->
                                     <td class="text-center">
                                         <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($serviceRea->created_at) }}<br>
-                                            par {{ $serviceRea->user->email ?? ''}}
+                                            par {{ $serviceRea->creator->email ?? 'Inconnu'}}
                                         </span>
                                     </td>
 
                                     <!-- Modifier le -->
                                     <td class="text-center">
-                                        @if ($serviceRea->updated_at)
-                                            <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($serviceRea->updated_at) }}<br>
-                                                par {{ $serviceRea->user->email ?? ''}}
-                                            </span>
-                                        @else
-                                            <span class='text-danger f-w-700'>Jamais modifier</span>
-                                        @endif
+                                        <span class="text-muted">{{ date('d/m/Y H:i:s'), strtotime($serviceRea->updated_at) }}<br>
+                                            par {{ $serviceRea->updater->email ?? 'Aucune modification' }}
+                                        </span>
                                     </td>
 
                                     <!-- Actions -->

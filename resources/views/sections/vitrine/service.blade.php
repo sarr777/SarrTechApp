@@ -1,44 +1,39 @@
 <section class="services">
     <!-- titre section -->
     <div class="titre-section">
-    <h2>Services</h2>
-    <span id="span1"><span id="span2"></span></span>
-    <p>Création de sites web performants, responsives et optimisés pour tous les écrans.</p>
+        <h2>Services</h2>
+        <span id="span1"><span id="span2"></span></span>
+        <p>Création de sites web performants, responsives et optimisés pour tous les écrans.</p>
     </div>
 
+    @if ($services->count() > 0)
     <div class="content-services">
 
-    <div class="service-box">
-        <div class="service-icon">
-        <i class="bi bi-code-slash"></i>
-        </div>
-        <h3>Création de sites web</h3>
-        <p>
-        Je conçois des sites web modernes, rapides et responsives, adaptés à tous les écrans. Chaque site est développé selon vos besoins afin de garantir une expérience utilisateur fluide et une présence en ligne professionnelle.
-        </p>
-    </div>
+        @foreach ($services as $service)
+        <div class="service-box">
+            <div class="service-icon">
+                @if ($photo = $service->photo1 ?? $service->photo2)
+                    <img width="70px" height="70px" src="{{ asset($photo) }}" alt="{{ $service->nom }}">
+                @else
+                    <span class="badge badge-secondary badge-pill">
+                        <i class="fa fa-image"></i>Aucune photo
+                    </span>
+                @endif  
+            </div>
 
-    <div class="service-box">
-        <div class="service-icon">
-        <i class="bi bi-gear"></i>
-        </div>
-        <h3>Dév web sur mesure</h3>
-        <p>
-        Je développe des solutions web personnalisées en utilisant des technologies modernes. Mon objectif est de créer des sites performants, sécurisés et évolutifs, répondant parfaitement aux exigences de votre projet.
-        </p>
-    </div>
+            <h3>{{ $service->nom }}</h3>
 
-    <div class="service-box">
-        <div class="service-icon">
-        <i class="bi bi-speedometer2"></i>
+            <p>{{ $service->description }}</p>
         </div>
-        <h3>Maintenance et optimisation</h3>
-        <p>
-        J’assure la maintenance, la mise à jour et l’optimisation de votre site web afin d’améliorer ses performances, sa rapidité et sa fiabilité. Votre site reste toujours fonctionnel et à jour.
-        </p>
+        @endforeach
     </div>
-
-    </div>
+    @else
+        <div class="row">
+            <div class="col-lg-12 text-center btn btn-danger" >
+                <p>Il n y a aucune service present</p>
+            </div>
+        </div>
+    @endif
 
     <span id="processus"></span>
 </section>

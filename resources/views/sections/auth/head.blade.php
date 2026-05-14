@@ -18,7 +18,8 @@
             margin:0;
             padding:0;
             height:100vh;
-            background:#eef0f4;
+            background: #f8fbff;
+            /* background:#eef0f4; */
             display:flex;
             justify-content:center;
             align-items:center;
@@ -117,7 +118,7 @@
             border-radius:10px;
             background:#f3ef2d;
             color:#2f4780;
-            font-size:32px;
+            font-size:22px;
             font-weight:bold;
             transition:0.3s;
         }

@@ -51,8 +51,8 @@
         </li>
         <li class="dropdown navbar-user">
             <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                <img src="{{ asset('images/mon-tof.jpg')}}" alt="" />
-                <span class="d-none d-md-inline">Talla Sarr</span> <b class="caret"></b>
+                <img src="{{ asset(Auth::user()->photo1 ?? Auth::user()->photo2 ?? 'templates/templateAdmin/assets/img/user/user-13.jpg') }}" alt="Photo utilisateur" />
+                <span class="d-none d-md-inline">{{ Auth::user()->nom }}</span> <b class="caret"></b>
             </a>
             <div class="dropdown-menu dropdown-menu-right">
                 <a href="javascript:;" class="dropdown-item">Edit Profile</a>

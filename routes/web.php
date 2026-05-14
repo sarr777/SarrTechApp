@@ -10,13 +10,17 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [InfoUserController::class, 'index'])->name('vitrine');
+Route::post('/newsletters', [NewsletterController::class, 'store'])->name('newsletters.store');
+Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Routes pour Auth
-Route::middleware('auth')->group(function () {  
+Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -43,14 +47,12 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
 
     // Routes pour les contacts
     Route::get('/contacts', [ContactController::class, 'index'])->name('contacts.liste');
-    Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
     Route::get('/contacts/{contact}', [ContactController::class, 'show'])->name('contacts.show');
     Route::put('/contacts/{contact}', [ContactController::class, 'update'])->name('contacts.update');
     Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');
 
     // Routes pour les newsletters
     Route::get('/newsletters', [NewsletterController::class, 'index'])->name('newsletters.liste');
-    Route::post('/newsletters', [NewsletterController::class, 'store'])->name('newsletters.store');
     Route::get('/newsletters/{newsletter}', [NewsletterController::class, 'show'])->name('newsletters.show');
     Route::put('/newsletters/{newsletter}', [NewsletterController::class, 'update'])->name('newsletters.update');
     Route::delete('/newsletters/{newsletter}', [NewsletterController::class, 'destroy'])->name('newsletters.destroy');

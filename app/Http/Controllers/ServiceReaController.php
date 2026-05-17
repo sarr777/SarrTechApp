@@ -8,7 +8,7 @@ use App\Models\ServiceRea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class ServiceReaController extends Controller
+class ServiceReaController extends Controller 
 {
     // Affiche la liste des ServiceRea
     public function index()

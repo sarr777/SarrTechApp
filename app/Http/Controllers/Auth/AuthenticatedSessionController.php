@@ -29,7 +29,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         // Vérification du rôle
-        if (Auth::user()->role == 'Admin') {
+        if (Auth::user()->role == 'Admin' && Auth::user()->etat == 'Actif') {
 
             return redirect()->intended(route('dashboard', absolute: false));
 

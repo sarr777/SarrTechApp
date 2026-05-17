@@ -16,6 +16,15 @@
 		<!-- Section Content -->
         <div id="content" class="content">
 
+            <ol class="breadcrumb float-xl-right">
+				<li class="breadcrumb-item">
+                    <a href="javascript:;" class="btn btn-dark text-white fw-bold" onclick="openAddModal()">
+                        <i class="fa fa-envelope"></i> &nbsp;
+                        Envoie message grouper
+                    </a>
+                </li>
+			</ol> 
+
 			<h1 class="page-header fw-bold">Gestion Des Newsletters</h1>
 
 			<div class="panel panel-inverse">
@@ -75,6 +84,69 @@
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Modal d'ajout -->
+	<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+		<div class="modal-dialog modal-lg" role="document">
+			<div class="modal-content bg-dark text-white">
+				<div class="modal-header bg-black border-secondary">
+					<h5 class="modal-title text-white" id="addModalLabel">
+						<i class="fa fa-plus"></i> Envoie message groupe
+					</h5>
+					<button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<form id="addForm" method="POST" action="{{ route('newsletter.send') }}" enctype="multipart/form-data">
+					@csrf
+					<div class="modal-body bg-white">
+						<div class="row">
+                            {{-- subject --}}
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="subject" class="form-label text-dark">
+										<i class="fa fa-align-left text-warning"></i> Subject
+									</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+											<span class="input-group-text bg-warning text-white">
+												<i class="fa fa-align-left"></i>
+											</span>
+										</div>
+                                        <input type="text" class="form-control" id="subject" name="subject" placeholder="Entrez le sujet">
+									</div>
+								</div>
+							</div>
+
+                            {{-- message --}}
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="message" class="form-label text-dark">
+										<i class="fa fa-align-left text-warning"></i> Message
+									</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+											<span class="input-group-text bg-warning text-white">
+												<i class="fa fa-align-left"></i>
+											</span>
+										</div>
+                                        <input type="text" class="form-control" id="message" name="message" placeholder="Entrez le message">
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+					<div class="modal-footer bg-dark border-secondary">
+						<button type="submit" class="btn btn-success btn-lg">
+							<i class="fa fa-plus"></i> Envoyer
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
 
     {{-- Style CSS --}}
 	<style>
@@ -197,6 +269,17 @@
 			line-height: 25px;
 		}
 	</style>
+
+    <script>
+        //Afficher le modal qui permet d'ajouter Un utilisateur
+		function openAddModal() {
+			// Réinitialiser le formulaire
+			document.getElementById('addForm').reset();
+
+			// Afficher le modal
+			$('#addModal').modal('show');
+		}
+    </script>
 
 </body>
 </html>

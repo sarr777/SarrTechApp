@@ -37,7 +37,7 @@
             <input type="password" name="password" required
             class="form-control" placeholder="Nouveaux password">
             <x-input-error :messages="$errors->get('password')" class="text-white mt-2" />
-        </div>
+        </div>   
 
         <!-- Confirm Password -->
         <div class="input-group">

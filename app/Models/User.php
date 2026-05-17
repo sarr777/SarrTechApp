@@ -28,9 +28,12 @@ class User extends Authenticatable
         'tel1',
         'tel2',
         'email',
+        'password',
         'role',
         'poste',
         'etat',
+        'created_by',
+        'updated_by'
     ];
 
     /**

@@ -7,11 +7,12 @@ use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceReaController;
 use App\Http\Controllers\UserController;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Route;  
 
 Route::get('/', [InfoUserController::class, 'index'])->name('vitrine');
 Route::post('/newsletters', [NewsletterController::class, 'store'])->name('newsletters.store');
 Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
+
 
 
 
@@ -53,12 +54,14 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
 
     // Routes pour les newsletters
     Route::get('/newsletters', [NewsletterController::class, 'index'])->name('newsletters.liste');
+    Route::post('/newsletter/send', [NewsletterController::class, 'sendNewsletter'])->name('newsletter.send');
     Route::get('/newsletters/{newsletter}', [NewsletterController::class, 'show'])->name('newsletters.show');
     Route::put('/newsletters/{newsletter}', [NewsletterController::class, 'update'])->name('newsletters.update');
     Route::delete('/newsletters/{newsletter}', [NewsletterController::class, 'destroy'])->name('newsletters.destroy');
 
     // Routes pour les utilisateurs
     Route::get('/users', [UserController::class, 'index'])->name('users.liste');
+    Route::post('/change-password', [UserController::class, 'changePassword'])->name('password.change');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
     Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
     Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');

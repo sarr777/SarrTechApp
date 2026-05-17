@@ -21,9 +21,9 @@
 
     <!-- Formulaire -->
     <form method="POST" action="{{ route('password.email') }}">
-        @csrf 
+        @csrf
 
-        <!-- Email -->
+        <!-- Email --> 
         <div class="input-group">
             <span class="input-group-text">
                 <i class="bi bi-envelope-fill"></i>

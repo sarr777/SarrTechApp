@@ -17,11 +17,20 @@
 		<!-- Section Content -->
         <div id="content" class="content">
 
-            <ol class="breadcrumb float-xl-right">
+            <ol class="breadcrumb float-xl-right ml-2">
 				<li class="breadcrumb-item">
                     <a href="javascript:;" class="btn btn-dark text-white fw-bold" onclick="openAddModal()">
                         <i class="fa fa-plus"></i> &nbsp;
                         Ajouter Un utilisateur
+                    </a>
+                </li>
+			</ol>
+
+            <ol class="breadcrumb float-xl-right">
+				<li class="breadcrumb-item">
+                    <a href="javascript:;" class="btn btn-dark text-white fw-bold " onclick="openChangPasswordModal()">
+                        <i class="fa fa-edit"></i> &nbsp;
+                        Changer mot de passe
                     </a>
                 </li>
 			</ol>
@@ -563,11 +572,11 @@
 								</div>
 							</div>
 
-                            {{-- Password --}}
+                            {{-- poste --}}
 							<div class="col-md-6">
 								<div class="form-group">
-									<label for="password" class="form-label text-dark">
-										<i class="fa fa-align-left text-warning"></i> Password
+									<label for="poste" class="form-label text-dark">
+										<i class="fa fa-align-left text-warning"></i> poste
 									</label>
 									<div class="input-group">
 										<div class="input-group-prepend">
@@ -575,11 +584,10 @@
 												<i class="fa fa-align-left"></i>
 											</span>
 										</div>
-                                        <input type="password" class="form-control" id="password" name="password" placeholder="Entrez le password">
+                                        <input type="text" class="form-control" id="poste" name="poste" placeholder="Entrez le poste">
 									</div>
 								</div>
 							</div>
-
 						</div>
 						<div class="row">
                             {{-- Description --}}
@@ -621,23 +629,6 @@
 							</div>
 						</div>
 						<div class="row">
-                            {{-- poste --}}
-							<div class="col-md-6">
-								<div class="form-group">
-									<label for="poste" class="form-label text-dark">
-										<i class="fa fa-align-left text-warning"></i> poste
-									</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
-											<span class="input-group-text bg-warning text-white">
-												<i class="fa fa-align-left"></i>
-											</span>
-										</div>
-                                        <input type="text" class="form-control" id="poste" name="poste" placeholder="Entrez le poste">
-									</div>
-								</div>
-							</div>
-
                             {{-- Etat --}}
 							<div class="col-md-6">
 								<div class="form-group">
@@ -666,6 +657,85 @@
 						</button>
 						<button type="submit" class="btn btn-success btn-lg">
 							<i class="fa fa-plus"></i> Ajouter l'utilisateur
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+    <!-- Change Password -->
+	<div class="modal fade" id="changModal" tabindex="-1" role="dialog" aria-labelledby="changModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+		<div class="modal-dialog modal-lg" role="document">
+			<div class="modal-content bg-dark text-white">
+				<div class="modal-header bg-black border-secondary">
+					<h5 class="modal-title text-white" id="changModalLabel">
+						<i class="fa fa-edit"></i> Change mot de passe
+					</h5>
+					<button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<form id="changForm" method="POST" action="{{ route('password.change') }}">
+					@csrf
+					<div class="modal-body bg-white">
+						<div class="row">
+                            {{-- Ancien mot de passe --}}
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="password" class="form-label text-dark">
+										<i class="fa fa-align-left text-warning"></i> Ancien mot de passe
+									</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+											<span class="input-group-text bg-warning text-white">
+												<i class="fa fa-align-left"></i>
+											</span>
+										</div>
+                                        <input type="password" class="form-control" id="password" name="current_password" placeholder="Entrez le password actuel">
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+                            {{-- Nouveau mot de passe --}}
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="password" class="form-label text-dark">
+										<i class="fa fa-align-left text-warning"></i> Nouveau mot de passe
+									</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+											<span class="input-group-text bg-warning text-white">
+												<i class="fa fa-align-left"></i>
+											</span>
+										</div>
+                                        <input type="password" class="form-control" id="password" name="password" placeholder="Entrez le nouveau password">
+									</div>
+								</div>
+							</div>
+
+                            {{-- Confirmer mot de passe --}}
+							<div class="col-md-6">
+								<div class="form-group">
+									<label for="password" class="form-label text-dark">
+										<i class="fa fa-align-left text-warning"></i> Confirmer mot de passe
+									</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+											<span class="input-group-text bg-warning text-white">
+												<i class="fa fa-align-left"></i>
+											</span>
+										</div>
+                                        <input type="password" class="form-control" id="password" name="password_confirmation" placeholder="Entrez le password de confirmation">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer bg-dark border-secondary">
+						<button type="submit" class="btn btn-success btn-lg">
+							<i class="fa fa-plus"></i> Change mot de passe
 						</button>
 					</div>
 				</form>
@@ -846,6 +916,15 @@
 
 			// Afficher le modal
 			$('#addModal').modal('show');
+		}
+
+        //Afficher le modal qui permet d'ajouter Un utilisateur
+		function openChangPasswordModal() {
+			// Réinitialiser le formulaire
+			// document.getElementById('changForm').reset();
+
+			// Afficher le modal
+			$('#changModal').modal('show');
 		}
 
 		// Fonction de confirmation pour désactiver Un utilisateur

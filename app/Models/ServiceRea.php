@@ -22,6 +22,8 @@ class ServiceRea extends Model
         'technologie',
         'niveau',
         'etat',
+        'created_by',
+        'updated_by'
     ];
 
     /* Les attributs qui doivent être convertis en types natifs */

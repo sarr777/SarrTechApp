@@ -7,7 +7,7 @@
             <a href="#" class="btn-primary">Commencer</a>
             <a href="#newsletters" class="link-newsletter" data-bs-toggle="modal" data-bs-target="#newsletterModal">
             <i class="fa-solid fa-envelope"></i> Newsletter
-            </a>
+            </a> 
         </div>
     </div>
 

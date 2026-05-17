@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreNewsletterRequest;
+use App\Http\Requests\StoreSendNessageGroupRequest;
 use App\Http\Requests\UpdateNewsletterRequest;
 use App\Models\Newsletter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class NewsletterController extends Controller
 {
@@ -21,6 +24,27 @@ class NewsletterController extends Controller
         $data = $request->validated();
         Newsletter::create($data);
         return redirect()->route('vitrine')->with('success', 'newsletter ajouter avec succés');
+    }
+
+    public function sendNewsletter(StoreSendNessageGroupRequest $request)
+    {
+        $data = $request->validated();
+
+        $newsletters = Newsletter::all();
+
+        foreach ($newsletters as $newsletter) {
+
+            Mail::raw($data['message'], function ($mail) use ($newsletter, $data) {
+
+                $mail->to($newsletter->email)
+                    ->subject($data['subject']);
+            });
+
+            sleep(1);
+        }
+
+        return redirect()->route('newsletters.liste')
+            ->with('success', 'Newsletter envoyée avec succès.');
     }
 
 

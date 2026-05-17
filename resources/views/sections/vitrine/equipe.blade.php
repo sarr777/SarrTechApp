@@ -10,8 +10,12 @@
     <div class="equipe-grid">
         @foreach ($equipes as $equipe)
         <div class="equipe-card">
+            {{--
+                class="w-100 h-100 object-fit-cover"
+                width="70px" height="70px"
+            --}}
             @if ($photo = $equipe->photo1 ?? $equipe->photo2)
-                <img width="70px" height="70px" src="{{ asset($photo) }}" alt="{{ $equipe->nom }}">
+                <img class="w-100 h-90 object-fit-cover" src="{{ asset($photo) }}" alt="{{ $equipe->nom }}">
             @else
                 <span class="badge badge-secondary badge-pill">
                     <i class="fa fa-image"></i>Aucune photo

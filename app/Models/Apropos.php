@@ -16,6 +16,8 @@ class Apropos extends Model
         'description1',
         'description2',
         'etat',
+        'created_by',
+        'updated_by',
         'user_id',
     ];
 
@@ -24,9 +26,6 @@ class Apropos extends Model
         'updated_at' => 'datetime',
         'etat' => 'string',
         'user_id' => 'integer',
-        'created_by' => 'integer',
-        'updated_by' => 'integer',
-
     ];
 
     public function creator()
